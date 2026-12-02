@@ -1,0 +1,36 @@
+class Solution {
+public:
+    string countAndSay(int n) {
+
+        string result = "1";
+
+        for (int i = 1; i < n; i++) {
+
+            string current = "";
+
+            int j = 0;
+
+            while (j < result.length()) {
+
+                int count = 1;
+
+                // Count consecutive identical digits
+                while (j + 1 < result.length() &&
+                       result[j] == result[j + 1]) {
+                    count++;
+                    j++;
+                }
+
+                // Append count followed by digit
+                current += to_string(count);
+                current += result[j];
+
+                j++;
+            }
+
+            result = current;
+        }
+
+        return result;
+    }
+};
