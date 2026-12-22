@@ -1,0 +1,29 @@
+
+class Solution {
+private:
+    vector<int> result;
+
+    void inorder(TreeNode* root) {
+        if (root == nullptr) {
+            return;
+        }
+
+        // 1. Visit left subtree
+        inorder(root->left);
+
+        // 2. Visit root
+        result.push_back(root->val);
+
+        // 3. Visit right subtree
+        inorder(root->right);
+    }
+
+public:
+    vector<int> inorderTraversal(TreeNode* root) {
+        result.clear();
+
+        inorder(root);
+
+        return result;
+    }
+};
