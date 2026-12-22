@@ -1,0 +1,22 @@
+
+class Solution {
+public:
+    bool check(TreeNode* root, long long low, long long high) {
+        if (root == nullptr) {
+            return true;
+        }
+
+        // Current node must be within valid range
+        if (root->val <= low || root->val >= high) {
+            return false;
+        }
+
+        // Check left and right subtrees
+        return check(root->left, low, root->val) &&
+               check(root->right, root->val, high);
+    }
+
+    bool isValidBST(TreeNode* root) {
+        return check(root, LLONG_MIN, LLONG_MAX);
+    }
+};
