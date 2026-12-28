@@ -1,0 +1,56 @@
+
+class Solution {
+private:
+    unordered_map<int, int> inorderMap;
+    int postorderIndex;
+
+    TreeNode* build(
+        vector<int>& inorder,
+        vector<int>& postorder,
+        int left,
+        int right
+    ) {
+        if (left > right) {
+            return nullptr;
+        }
+
+        // Last element of postorder is the root
+        int rootValue = postorder[postorderIndex--];
+
+        TreeNode* root = new TreeNode(rootValue);
+
+        // Find root position in inorder
+        int mid = inorderMap[rootValue];
+
+        // Build RIGHT subtree first
+        root->right = build(
+            inorder, postorder, mid + 1, right
+        );
+
+        // Then build LEFT subtree
+        root->left = build(
+            inorder, postorder, left, mid - 1
+        );
+
+        return root;
+    }
+
+public:
+    TreeNode* buildTree(
+        vector<int>& inorder,
+        vector<int>& postorder
+    ) {
+        int n = inorder.size();
+
+        inorderMap.clear();
+        postorderIndex = n - 1;
+
+        for (int i = 0; i < n; i++) {
+            inorderMap[inorder[i]] = i;
+        }
+
+        return build(
+            inorder, postorder, 0, n - 1
+        );
+    }
+};
